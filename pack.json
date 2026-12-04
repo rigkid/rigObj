@@ -7,7 +7,11 @@
   "license": "MIT Rigkid Contributors",
   "description": "Wavefront OBJ load/save for CMesh via tinyobjloader (MTL diffuse to faceColors).",
   "dependencies": [
-    "rigComponent"
+    {
+      "name": "rigComponent",
+      "url": "https://github.com/rigkid/rigComponent.git",
+      "ref": "main"
+    }
   ],
   "include_paths": [
     "src"
