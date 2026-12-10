@@ -3,13 +3,14 @@
 #include <filesystem>
 #include <string>
 
-#include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include <GLFW/glfw3.h>
 #include <spdlog/spdlog.h>
 #include "core/IMui.h"
 #include "core/RigKitEngine.h"
 #include "core/pack/MPack.h"
 #include "core/util/AppPaths.h"
+#include "packs/rig3D/src/rig3D.h"
 #include "packs/rigComponent/src/CCamera.h"
 #include "packs/rigComponent/src/CLight.h"
 #include "packs/rigComponent/src/CMesh.h"
@@ -86,6 +87,7 @@ void LoadApp::setup() {
 	}
 	packs->registerPack(std::make_shared<rigkit::rigComponent>());
 	packs->registerPack(std::make_shared<rigkit::rigSystems>());
+	packs->registerPack(std::make_shared<rigkit::rig3D>());
 	packs->registerPack(std::make_shared<rigkit::rigRender3D>());
 	packs->registerPack(std::make_shared<rigkit::rigObj>());
 	packs->initAll();
@@ -129,7 +131,8 @@ void LoadApp::setup() {
 		g_wheel = &m_wheel;
 		glfwSetScrollCallback(win, onScroll);
 	}
-	spdlog::info("load - LMB orbit, Shift+LMB / MMB pan, wheel or RMB dolly, F frame, Ctrl+R reload");
+	spdlog::info(
+		"load - LMB orbit, Shift+LMB / MMB pan, wheel or RMB dolly, F frame, Ctrl+R reload");
 }
 
 void LoadApp::registerUIActions(rigkit::ecs::SEvent&) {
